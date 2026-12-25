@@ -1,0 +1,34 @@
+{
+  "sample_rate": 48000,
+  "channels": 2,
+  "master_gain": 0.78,
+  "tracks": [
+    {
+      "id": "sunlit-pad",
+      "kind": "pad",
+      "start_frame": 0,
+      "end_frame": 96,
+      "freq_hz": 174.61,
+      "gain": 0.26,
+      "pan": 0.0
+    },
+    {
+      "id": "river-breeze",
+      "kind": "ocean_noise",
+      "start_frame": 0,
+      "end_frame": 48,
+      "freq_hz": 120.0,
+      "gain": 0.10,
+      "pan": -0.2
+    },
+    {
+      "id": "louver-chime",
+      "kind": "chime",
+      "start_frame": 48,
+      "end_frame": 96,
+      "freq_hz": 523.25,
+      "gain": 0.22,
+      "pan": 0.25
+    }
+  ]
+}

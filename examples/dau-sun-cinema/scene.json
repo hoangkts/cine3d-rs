@@ -1,0 +1,222 @@
+{
+  "scenes": [
+    {
+      "id": "courtyard-golden-hour",
+      "name": "Sân trong Studio Kiến trúc Đà Nẵng (16.05°N)",
+      "style_preset": "danang-golden-hour",
+      "background": {
+        "sky_zenith": [0.10, 0.22, 0.48],
+        "sky_horizon": [0.96, 0.60, 0.32],
+        "fog_color": [0.84, 0.62, 0.46],
+        "fog_density": 0.014,
+        "ground_y": 0.0
+      },
+      "camera": {
+        "mode": "orbit",
+        "from": [4.6, 2.25, 5.8],
+        "to": [-1.8, 2.0, 5.9],
+        "look_at": [0.0, 1.55, -0.35],
+        "fov_deg": 44.0,
+        "roll_deg": 0.0,
+        "easing": "smoothstep"
+      },
+      "lights": [
+        {
+          "kind": "directional",
+          "position": [-0.72, 0.40, 0.56],
+          "color": [1.0, 0.87, 0.66],
+          "intensity": 3.5
+        },
+        {
+          "kind": "directional",
+          "position": [0.52, 0.78, -0.35],
+          "color": [0.54, 0.72, 1.0],
+          "intensity": 1.15
+        },
+        {
+          "kind": "point",
+          "position": [0.0, 1.5, -0.92],
+          "color": [1.0, 0.68, 0.32],
+          "intensity": 2.9
+        }
+      ],
+      "objects": [
+        {
+          "part_id": "concrete-shell",
+          "primitive": "round_box",
+          "position": [0.0, 1.65, -1.6],
+          "scale": [5.4, 3.3, 1.15],
+          "params": { "round": 0.06 },
+          "material": {
+            "color": [0.82, 0.78, 0.72],
+            "roughness": 0.78,
+            "metallic": 0.0
+          }
+        },
+        {
+          "part_id": "studio-glazing",
+          "primitive": "round_box",
+          "position": [0.0, 1.6, -1.0],
+          "scale": [4.3, 2.35, 0.14],
+          "params": { "round": 0.02 },
+          "material": {
+            "color": [0.18, 0.25, 0.34],
+            "roughness": 0.08,
+            "metallic": 0.1,
+            "emissive": [0.46, 0.27, 0.10],
+            "reflectivity": 0.5
+          }
+        },
+        {
+          "part_id": "sun-louver-fin-array",
+          "primitive": "prism_louvers",
+          "position": [0.0, 1.62, -0.58],
+          "scale": [4.2, 2.25, 0.44],
+          "params": {
+            "fin_count": 9,
+            "fin_tilt_deg": 32.0,
+            "fin_spacing": 0.24
+          },
+          "material": {
+            "color": [0.78, 0.82, 0.87],
+            "roughness": 0.24,
+            "metallic": 0.85,
+            "reflectivity": 0.22
+          },
+          "motion_rhai": "[0.0, 0.04 * sin(t * 6.28318), 0.0]"
+        },
+        {
+          "part_id": "wet-reflecting-pool",
+          "primitive": "round_box",
+          "position": [0.0, 0.025, 1.85],
+          "scale": [5.6, 0.05, 2.6],
+          "params": { "round": 0.015 },
+          "material": {
+            "color": [0.10, 0.20, 0.26],
+            "roughness": 0.09,
+            "metallic": 0.12,
+            "reflectivity": 0.65
+          },
+          "material_rhai": "let w = 0.05 * sin(px * 4.2 + t * 6.283) * cos(pz * 3.8); [0.09 + w, 0.19 + w, 0.25 + w]"
+        },
+        {
+          "part_id": "bronze-heliostat-marker",
+          "primitive": "sphere",
+          "position": [-2.35, 0.58, 1.1],
+          "scale": [1.0, 1.0, 1.0],
+          "params": { "radius": 0.56 },
+          "material": {
+            "color": [0.88, 0.62, 0.24],
+            "roughness": 0.22,
+            "metallic": 0.9,
+            "reflectivity": 0.35
+          }
+        },
+        {
+          "part_id": "left-pier-column",
+          "primitive": "cylinder",
+          "position": [2.45, 1.5, -0.55],
+          "scale": [0.42, 3.0, 0.42],
+          "params": { "radius": 0.5 },
+          "material": {
+            "color": [0.76, 0.72, 0.66],
+            "roughness": 0.65,
+            "metallic": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "louvers-closeup",
+      "name": "Cận cảnh Hệ lam nhôm 32° cắt bức xạ hướng Tây",
+      "style_preset": "danang-golden-hour",
+      "background": {
+        "sky_zenith": [0.11, 0.23, 0.46],
+        "sky_horizon": [0.95, 0.58, 0.30],
+        "fog_color": [0.85, 0.62, 0.45],
+        "fog_density": 0.01,
+        "ground_y": 0.0
+      },
+      "camera": {
+        "mode": "push_in",
+        "from": [1.95, 1.65, 2.25],
+        "to": [0.75, 1.58, 1.32],
+        "look_at": [-0.15, 1.55, -0.58],
+        "fov_deg": 38.0,
+        "roll_deg": 0.0,
+        "easing": "ease_in_out"
+      },
+      "lights": [
+        {
+          "kind": "directional",
+          "position": [-0.78, 0.36, 0.51],
+          "color": [1.0, 0.84, 0.60],
+          "intensity": 3.8
+        },
+        {
+          "kind": "point",
+          "position": [-0.2, 1.55, -0.9],
+          "color": [1.0, 0.66, 0.28],
+          "intensity": 3.2
+        }
+      ],
+      "objects": [
+        {
+          "part_id": "concrete-wall-close",
+          "primitive": "round_box",
+          "position": [0.0, 1.65, -1.6],
+          "scale": [5.4, 3.3, 1.15],
+          "params": { "round": 0.05 },
+          "material": {
+            "color": [0.80, 0.76, 0.70],
+            "roughness": 0.72,
+            "metallic": 0.0
+          }
+        },
+        {
+          "part_id": "studio-glow-pane",
+          "primitive": "round_box",
+          "position": [0.0, 1.6, -1.0],
+          "scale": [4.3, 2.35, 0.14],
+          "params": { "round": 0.02 },
+          "material": {
+            "color": [0.22, 0.26, 0.34],
+            "roughness": 0.12,
+            "metallic": 0.05,
+            "emissive": [0.55, 0.32, 0.12]
+          }
+        },
+        {
+          "part_id": "detail-louvers",
+          "primitive": "prism_louvers",
+          "position": [0.0, 1.62, -0.58],
+          "scale": [4.2, 2.25, 0.46],
+          "params": {
+            "fin_count": 11,
+            "fin_tilt_deg": 36.0,
+            "fin_spacing": 0.20
+          },
+          "material": {
+            "color": [0.80, 0.84, 0.89],
+            "roughness": 0.20,
+            "metallic": 0.88,
+            "reflectivity": 0.28
+          }
+        },
+        {
+          "part_id": "terrace-arch-ring",
+          "primitive": "torus",
+          "position": [-1.45, 0.65, 0.35],
+          "rotation_deg": [22.0, 35.0, 0.0],
+          "scale": [0.65, 0.65, 0.65],
+          "params": { "radius": 0.8, "minor_radius": 0.16 },
+          "material": {
+            "color": [0.90, 0.66, 0.28],
+            "roughness": 0.25,
+            "metallic": 0.85
+          }
+        }
+      ]
+    }
+  ]
+}

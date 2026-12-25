@@ -1,0 +1,16 @@
+[package]
+name = "cine3d-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cine3d-mcp"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+cine3d-engine = { path = "../cine3d-engine" }
+cine3d-schema = { path = "../cine3d-schema" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

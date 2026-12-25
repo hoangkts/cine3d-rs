@@ -1,0 +1,20 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# Rendered outputs & scratch media inside example projects
+examples/*/work/
+examples/*/cinema/
+examples/*/jobs/
+examples/*/final/
+examples/*/*.html
+examples/*/*.mp4
+examples/*/*.wav
+examples/*/*.png
+
+# OS & environment secrets
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/cine3d-schema",
+  "crates/cine3d-engine",
+  "crates/cine3d-cli",
+  "crates/cine3d-mcp",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"

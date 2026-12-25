@@ -1,0 +1,140 @@
+<style>
+  [hidden] { display:none !important }
+  #watch {
+    display:flex; flex-direction:column; height:100dvh; overflow:auto;
+    background:radial-gradient(ellipse at 50% 0%, #123843, #08131f 65%); color:#f8fafc;
+  }
+  #watch header { margin:auto auto 0; text-align:center; padding:1rem 1.25rem 0; max-width:100% }
+  #watch small { color:#8adacf; font-size:.72rem; font-weight:650; letter-spacing:.11em }
+  #film-title { font-size:clamp(1rem,4vw,1.75rem); margin:.45rem 0; line-height:1.2; overflow-wrap:anywhere }
+  #watch footer { margin:0 auto auto; width:100%; padding:0 .75rem .6rem; text-align:center }
+  #watch video { flex:1; min-height:0; width:100%; background:#000; object-fit:contain }
+  #watch.playing footer { margin:0; padding:.25rem }
+  #watch .actions { display:flex; gap:.5rem; align-items:center; justify-content:center; flex-wrap:wrap }
+  #watch button, #watch a { display:inline-flex; align-items:center; min-height:40px; font:600 .85rem system-ui;
+    color:inherit; border-radius:2rem; padding:.55rem .9rem; text-decoration:none }
+  #watch button.primary { background:#a2efdf; color:#09272b; border:1px solid transparent }
+  #watch a { color:#ace5ff }
+  #watch a:hover { text-decoration:underline }
+  #watch-status { color:#b7cbd7; font-size:.85rem; margin:.35rem auto 1rem }
+  @media(max-height:300px) {
+    #watch header { padding-top:.3rem }
+    #watch small { display:none }
+    #watch-status { margin:.25rem auto .45rem }
+    #watch button, #watch a { font-size:.76rem; min-height:34px; padding:.4rem .7rem }
+  }
+</style>
+<main id="watch" data-ready="__CINE3D_READY__">
+  <header>
+    <small>CINE3D &nbsp; / &nbsp; __CINE3D_DURATION__</small>
+    <h1 id="film-title">__CINE3D_TITLE__</h1>
+  </header>
+  <footer>
+    <p role="status" id="watch-status"></p>
+    <div class="actions">
+      <button class="primary" type="button" id="play-mp4" hidden>▶ Phát phim</button>
+      <button type="button" id="open3d">Mở bản 3D</button>
+      <a id="save-mp4" hidden download="cine3d.mp4">Tải MP4</a>
+    </div>
+    <noscript>Hãy bật JavaScript để chọn chế độ xem.</noscript>
+  </footer>
+</main>
+<script>
+  'use strict';
+  // Only construct a media path on a supported host. Downloaded HTML is self-contained.
+  function moviePath() {
+    if (!/^https?:$/.test(location.protocol)) return null;
+    const route = location.pathname.match(/^(.*)\/api\/cine3d-player\/([^/]+)\/?$/);
+    if (route) {
+      let slug;
+      try { slug = decodeURIComponent(route[2]); } catch (_) { return null; }
+      if (!slug || slug === '.' || slug === '..' || /[\/\\]/.test(slug)) return null;
+      return location.origin + route[1] + '/api/cine3d-files/' + encodeURIComponent(slug) + '/cinema/final.mp4';
+    }
+    return new URL('cinema/final.mp4', location.href).href;
+  }
+
+  function downloadCinemaHtml() {
+    // Save a fresh launcher, never the live controls, blob URLs, or rendered frame.
+    const copy = document.documentElement.cloneNode(true);
+    copy.querySelector('#cinema-root')?.remove();
+    copy.querySelector('#watch video')?.remove();
+    copy.querySelector('#save-mp4').removeAttribute('href');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n', copy.outerHTML], { type:'text/html;charset=utf-8' }));
+    a.download = 'cinema-player.html';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }
+
+  (function setupWatch() {
+    const home = document.getElementById('watch');
+    const heading = home.querySelector('header');
+    const message = document.getElementById('watch-status');
+    const play = document.getElementById('play-mp4');
+    const save = document.getElementById('save-mp4');
+    const advanced = document.getElementById('open3d');
+    const src = home.dataset.ready === 'yes' ? moviePath() : null;
+    let movie;
+
+    function idle(label) {
+      home.classList.remove('playing');
+      home.hidden = heading.hidden = message.hidden = false;
+      play.hidden = save.hidden = !src;
+      advanced.classList.toggle('primary', !src);
+      message.textContent = label;
+    }
+    function release() {
+      const old = movie;
+      movie = null;
+      if (!old) return;
+      old.pause();
+      old.removeAttribute('src');
+      old.load();
+      old.remove();
+    }
+    function pauseHidden() {
+      if (movie && document.pictureInPictureElement !== movie && movie.webkitPresentationMode !== 'picture-in-picture') {
+        movie.pause();
+      }
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pauseHidden(); });
+    window.addEventListener('pagehide', pauseHidden);
+    if (src) {
+      save.href = src;
+      play.onclick = () => {
+        if (document.hidden || movie) return;
+        const v = movie = document.createElement('video');
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = 'none';
+        v.setAttribute('aria-label', document.getElementById('film-title').textContent);
+        v.onplay = () => { if (document.hidden) pauseHidden(); };
+        v.onerror = () => {
+          if (movie !== v) return;
+          release();
+          play.textContent = 'Thử lại';
+          idle('Chưa phát được phim. Hãy thử lại hoặc tải MP4.');
+        };
+        home.classList.add('playing');
+        heading.hidden = message.hidden = play.hidden = true;
+        home.prepend(v);
+        v.src = src;
+        // Keep play() in the original gesture. Native controls remain usable if blocked.
+        v.play().catch(() => {});
+      };
+    }
+    idle(src ? 'Phát MP4 để xem nhẹ trên điện thoại.' :
+      location.protocol === 'file:' ? 'Bản HTML ngoại tuyến dùng đồ họa của thiết bị.' :
+      'Chưa có MP4 cho bản dựng này. Bản 3D dùng đồ họa của thiết bị.');
+    advanced.onclick = () => {
+      if (home.hidden || document.hidden) return;
+      release();
+      home.hidden = true;
+      document.body.append(document.getElementById('controls-template').content.cloneNode(true));
+      // Navigation discards WebGL resources, audio, recording and all preview listeners.
+      document.getElementById('close3d').onclick = () => location.reload();
+      startWebGL();
+    };
+  })();
+</script>

@@ -1,0 +1,40 @@
+{
+  "title": "Nắng Chiều Sông Hàn · Lam Chắn Nắng 16.05°N",
+  "size": [1280, 720],
+  "fps": 24,
+  "crf": 16.5,
+  "aac_preroll": 640,
+  "grade": {
+    "ev": 0.08,
+    "contrast": 1.06,
+    "sat": 1.08,
+    "grain": 1.85,
+    "bloom": 0.055,
+    "fall": 0.052,
+    "temp": 0.22,
+    "black": 0.0012,
+    "soft": 0.07
+  },
+  "shots": [
+    {
+      "id": "01",
+      "scene_id": "courtyard-golden-hour",
+      "frames": 48,
+      "grain_start": 0,
+      "fade_in": 6,
+      "fade_out": 0,
+      "raw": false,
+      "label": "Toàn cảnh sân trong hướng Tây lúc 16:30"
+    },
+    {
+      "id": "02",
+      "scene_id": "louvers-closeup",
+      "frames": 48,
+      "grain_start": 48,
+      "fade_in": 0,
+      "fade_out": 8,
+      "raw": false,
+      "label": "Cận cảnh hệ lam nhôm cắt tia bức xạ"
+    }
+  ]
+}

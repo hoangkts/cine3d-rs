@@ -1,0 +1,12 @@
+[package]
+name = "cine3d-schema"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rhai = { version = "1", features = ["sync"] }
+schemars = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
