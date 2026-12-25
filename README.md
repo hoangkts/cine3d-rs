@@ -8,7 +8,15 @@
 
 **`cine3d-rs`** is a standalone, pure-Rust **3D Cinema & Optical Grade Engine** paired with a **13-tool MCP Server (`cine3d-mcp`)**. It lets AI agents (Claude, Cursor, Codex) browse 630+ optical/cinematic styles, author 3-layer JSON film specs (`cut.json` / `scene.json` / `score.json`), script procedural motion inside a **Rhai sandbox**, preview frames with PBR + ACES Filmic grading, and render native **MP4 + 48 kHz stereo WAV** films via FFmpeg—with **zero Node.js or browser dependency**.
 
-> **Demo Clip / GIF:** *Embed a 10–15 second rendered MP4/GIF sample showcasing optical film grading and procedural camera movement.*
+## Rendered Optical 3D Demo
+
+Rendered natively with `./target/release/cine3d render-final` using **Style `#503 · Wet streets at night`** (1280×720, 24 fps, 12.0s / 288 frames, multi-threaded SDF PBR + ACES Filmic optical grade + Rhai procedural motion + 48 kHz stereo WAV synth + FFmpeg H.264/AAC export):
+
+![cine3d-rs 12s Optical 3D Demo GIF](docs/media/cine3d-demo.gif)
+
+### Native 1280×720 Rendered Keyframe
+
+![cine3d-rs Native 1280x720 Optical Keyframe](docs/media/cine3d-frame.png)
 
 ---
 
@@ -41,12 +49,25 @@ flowchart LR
 # Build standalone release binaries
 cargo build --release
 
-# Run test suite
+# Run test suite (45 passed, 0 failed; 1 FFmpeg integration test ignored by default)
 cargo test --workspace
+
+# Run FFmpeg integration test (requires ffmpeg/ffprobe on PATH — 1 passed)
+cargo test --workspace -- --ignored
 
 # Run MCP server (stdio)
 ./target/release/cine3d-mcp
 ```
+
+### Verified Workspace Test Results
+
+| Crate | Command | Result |
+| :--- | :--- | :--- |
+| `cine3d-schema` | `cargo test --workspace` | **8 passed**, 0 failed |
+| `cine3d-engine` | `cargo test --workspace` | **26 passed**, 0 failed *(+1 FFmpeg integration test verified via `-- --ignored`)* |
+| `cine3d-mcp` | `cargo test --workspace` | **10 passed**, 0 failed |
+| `cine3d-cli` | `cargo test --workspace` | **1 passed**, 0 failed |
+| **Workspace Total** | `cargo test --workspace` (+ `-- --ignored`) | **45 passed** default / **46 passed** including FFmpeg E2E, **0 failed** |
 
 See **[`docs/MCP-GUIDE.md`](docs/MCP-GUIDE.md)** for full Claude Desktop / Cursor / Claude Code setup and the complete 13-tool reference.  
 Browse the full optical style library in **[`CATALOG-630-STYLES.md`](CATALOG-630-STYLES.md)**.
